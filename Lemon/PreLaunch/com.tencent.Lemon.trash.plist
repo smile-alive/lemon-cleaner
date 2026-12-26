@@ -4,6 +4,8 @@
 <dict>
 	<key>Label</key>
 	<string>com.tencent.Lemon.trash</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<string>com.tencent.Lemon</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>/Applications/Tencent Lemon.app/Contents/Library/LoginItems/LemonMonitor.app/Contents/MacOS/LemonMonitor</string>

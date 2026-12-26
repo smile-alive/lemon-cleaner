@@ -4,6 +4,8 @@
 <dict>
 	<key>Label</key>
 	<string>com.tencent.LemonMonitor</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<string>com.tencent.Lemon</string>
 	<key>LimitLoadToSessionType</key>
 	<string>Aqua</string>
 	<key>WorkingDirectory</key>
