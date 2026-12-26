@@ -48,8 +48,6 @@
 @property (nonatomic, assign) CGFloat wHeight;
 @property (weak) IBOutlet NSTextField *moreAppTitle;
 @property (weak) IBOutlet LMResultButton *moreAppLink;
-
-@property(nonatomic, strong) NSButton *communityButton;
 @end
 
 @implementation LMToolViewController
@@ -131,38 +129,7 @@
     }];
 }
 
--(void)communityBtn {
-    
-    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:QMFeedbackURL]];
-}
-
 -(void)initView{
-    NSImage *image = [NSImage imageNamed:@"icon_tool_view_community"];
-    
-    if (@available(macOS 10.12, *)) {
-        self.communityButton = [NSButton buttonWithTitle:@"" image:image target:self action:@selector(communityBtn)];
-    } else {
-        self.communityButton = [[NSButton alloc] init];
-        self.communityButton.image = image;
-        [self.communityButton setTarget:self];
-        [self.communityButton setAction:@selector(communityBtn)];
-    }
-    
-    NSMutableAttributedString *linkAttrStr = [[NSMutableAttributedString alloc] initWithString:NSLocalizedString(@"分享宝贵建议", nil)];
-        [linkAttrStr addAttribute:NSUnderlineStyleAttributeName value:[NSNumber numberWithInt:NSUnderlineStyleSingle] range:NSMakeRange(0, linkAttrStr.length)];
-        [self.communityButton setAttributedTitle:linkAttrStr];
-    
-    self.communityButton.font = [NSFont systemFontOfSize:12.0f];
-    self.communityButton.bordered = NO;
-    self.communityButton.imagePosition = NSImageLeft;
-    [self.view addSubview:self.communityButton];
-    
-    [self.communityButton mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.height.equalTo(@20);
-        make.trailing.equalTo(self.view.mas_trailing).offset(-24);
-        make.bottom.equalTo(self.view.mas_bottom).offset(-16);
-    }];
-    
 //    [self.view setWantsLayer:YES];
 //    [self.view.layer setBackgroundColor:[NSColor whiteColor].CGColor];
 //    [self.backImageView setAlphaValue:0.7];
