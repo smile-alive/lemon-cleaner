@@ -111,7 +111,7 @@
     
     // === Security: Step 1 提权前校验当前 app bundle 代码签名 ===
     NSString *appBundlePath = [[NSBundle mainBundle] bundlePath];
-    if (![LMCodeSignVerifier verifyAppBundleAtPath:appBundlePath expectedTeamID:@"88L2Q4487U"]) {
+    if (![LMCodeSignVerifier verifyAppBundleAtPath:appBundlePath expectedTeamID:LEMON_TEAM_ID]) {
         NSLog(@"%s [Security] App bundle code signature verification FAILED. Abort install. path: %@", __FUNCTION__, appBundlePath);
         return QMINST_ERR_SIGNATURE;
     }
@@ -130,7 +130,7 @@
     }
     
     // === Security: Step 2 提权前校验目标路径 app bundle 代码签名 ===
-    if (![LMCodeSignVerifier verifyAppBundleAtPath:DEFAULT_APP_PATH expectedTeamID:@"88L2Q4487U"]) {
+    if (![LMCodeSignVerifier verifyAppBundleAtPath:DEFAULT_APP_PATH expectedTeamID:LEMON_TEAM_ID]) {
         NSLog(@"%s [Security] Installed app bundle signature verification FAILED. Abort install. path: %@", __FUNCTION__, DEFAULT_APP_PATH);
         return QMINST_ERR_SIGNATURE;
     }

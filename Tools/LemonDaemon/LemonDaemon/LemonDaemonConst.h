@@ -28,7 +28,10 @@
 #define DAEMON_APP_BUNDLEID     @"com.tencent.LemonDaemon"
 
 // 代码签名身份：Team ID 是 XPC 鉴权的唯一信任锚，禁止用 identifier / 版本号单独放行
+// 用其他证书签名时，编译时通过 GCC_PREPROCESSOR_DEFINITIONS 传入该证书的 Team ID
+#ifndef LEMON_TEAM_ID
 #define LEMON_TEAM_ID           @"88L2Q4487U"
+#endif
 #define LEMON_SIGNING_AUTH      @"Developer ID Application: Tencent Technology (Shenzhen) Company Limited (88L2Q4487U)"
 
 //APP的文件名
